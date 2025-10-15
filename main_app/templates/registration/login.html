@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock head %}
+
+{% block content %}
+
+<section class="auth-section">
+  <form action="{% url 'login' %}" method="post" class="login">
+    <h2 class="brand">ASSWAD</h2>
+    <h1 class="title">Login</h1>
+    {% csrf_token %} {{ form.as_p }}
+    <input type="hidden" name="next" value="{{ next }}" />
+    <a class="create-acc" href="{% url "signup" %}">create accounte</a>
+    <button type="submit" class="btn submit">Login</button>
+  </form>
+</section>
+
+{% endblock %}

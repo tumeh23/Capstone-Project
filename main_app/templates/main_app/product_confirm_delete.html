@@ -1,0 +1,41 @@
+{% extends 'base.html' %}  
+{% load static %} 
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/header2.css' %}"/>
+<link rel="stylesheet" href="{% static 'css/product_confirm_delete.css' %}"/>
+{% endblock %}
+
+{% block header %}
+<header>
+    <div class="header-bottom">
+        <a href="{% url "home-page" %}" class="brand">ASSWAD</a>
+        <div class="header-icons">
+            <a class="shop-link" href="{% url "shop_product" %}">Shop</a>
+            <a class="cart-link" href="">
+                <img src="{% static 'images/shopping-bag.png' %}" alt="" class="cart-icon"/>
+            </a>
+        </div>
+    </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<section >
+    <div class="box">
+        <div class="delete">
+            <h2>Are you sure</h2>
+        </div>
+        <form action="" method="post" class="form">
+            {% csrf_token %}
+            <div class="icon">
+                <button type="submit" style="color:red;">Delete</button>
+                <a href="{% url "edit_product" %}">Cancel</a>       
+            </div>
+        </form>
+    </div>
+</section>
+
+
+{% endblock %}
+

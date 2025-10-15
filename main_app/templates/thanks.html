@@ -1,0 +1,49 @@
+{% extends 'base.html' %}  
+{% load static %} 
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/header2.css' %}"/>
+<link rel="stylesheet" href="{% static 'css/cart.css' %}"/>
+<link rel="stylesheet" href="{% static 'css/footer.css' %}">
+{% endblock %}
+
+{% block header %}
+<header>
+    <div class="header-bottom">
+        <a href="{% url "home-page" %}" class="brand">ASSWAD</a>
+        <div class="header-icons">
+            <a class="shop-link" href="{% url "shop_product" %}">Shop</a>
+            <a class="cart-link" href="">
+                <img src="{% static 'images/shopping-bag.png' %}" alt="" class="cart-icon"/>
+            </a>
+        </div>
+    </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<section>
+   
+    <p style="color:white;">Your cart is empty.</p>
+
+</section>
+{% endblock %}
+
+{% block footer %}
+
+<div class="footer">
+    <div class="left-side"> 
+        <h1>ASSWAD</h1>
+        <p>Design by:</p>
+        <p>Ahmad Tumeh</p>
+    </div>
+
+    <div class="right-side">
+        <h1>Fllow Us</h1>
+        <div class="account">
+            <img src="{% static 'images/instagram.png' %}" alt="" />
+            <a href="https://www.instagram.com/asswad.jo/">asswad.jo</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

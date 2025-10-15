@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/header2.css' %}"/>
+<link rel="stylesheet" href="{% static 'css/product_form.css' %}" />
+{% endblock %}
+
+{% block header %}
+<header>
+    <div class="header-top">
+        {% if user.is_authenticated %}
+        <form class="login-link" id="logout-form" method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button  type="submit">Logout</button>
+        </form>
+        {% else %}
+        <a href="{% url "login" %}" class="login-link">Login</a>
+        {% endif %}
+    </div>
+
+    <div class="header-bottom">
+        <a href="{% url "home-page" %}" class="brand">ASSWAD</a>
+        
+        <div class="header-icons">
+            <a class="shop-link" href="{% url "shop_product" %}">Shop</a>
+            <a class="cart-link" href="">
+                <img src="{% static 'images/shopping-bag.png' %}" alt="" class="cart-icon"/>
+            </a>
+        </div>
+    </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<section class="featured-products">
+  <div class="product-grid">
+    <form action="" method="post" enctype="multipart/form-data" class="product-card">
+      {% csrf_token %}
+
+      <div class="product-image">
+        <img id="preview-img" src="{% if form.instance.image %}{{ form.instance.image.url }}{% else %}{% static 'image/placeholder.png' %}{% endif %}" alt="">
+        <input id="id_image" name="image" type="file" accept="image/*" style="display: none;">
+        <label for="id_image" class="change-image-label">
+          <a src="{% static 'image/camera-icon.png' %}" alt="Change" class="change-icon">Change</a>
+        </label>
+      </div>
+      <div style="background:#8f8f8f; " class="bg-color"></div>
+
+      <div class="product-info">
+        <p>name: {{ form.name }}</p>
+        <p>price: {{ form.price }}</p>
+        <p>stock {{ form.stock }}</p>
+        <p>color: {{ form.color }}</p>
+        <button type="submit" class="add-cart">Save</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+
+<script>
+document.getElementById('id_image').addEventListener('change', function(event) {
+  const [file] = event.target.files;
+  if (file) {
+    document.getElementById('preview-img').src = URL.createObjectURL(file);
+  }
+});
+</script>
+
+{% endblock %}
